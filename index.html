@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SMARTMEDIA. — Hub de Soluções Inteligentes</title>
+<meta name="description" content="Um grupo de marcas próprias e um hub de soluções inteligentes. Construímos, validamos e escalamos as nossas marcas, e abrimos o hub para family &amp; friends e marcas parceiras." />
+<link rel="icon" type="image/png" href="fotos/icon.png" />
+<link rel="apple-touch-icon" href="fotos/icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://smartmedia-henna.vercel.app/" />
+<meta property="og:title" content="SMARTMEDIA. — Hub de Soluções Inteligentes" />
+<meta property="og:description" content="Um grupo de marcas próprias e um hub de soluções inteligentes. Abrimos o hub para family &amp; friends e marcas parceiras." />
+<meta property="og:image" content="https://smartmedia-henna.vercel.app/fotos/share.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SMARTMEDIA. — Hub de Soluções Inteligentes" />
+<meta name="twitter:description" content="Um grupo de marcas próprias e um hub de soluções inteligentes." />
+<meta name="twitter:image" content="https://smartmedia-henna.vercel.app/fotos/share.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800;900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#000000;
+    --ink:#0a0a0a;
+    --paper:#FCFCFC;
+    --paper-2:#f1f1ef;
+    --line:rgba(252,252,252,.14);
+    --line-dark:rgba(0,0,0,.12);
+    --muted:rgba(252,252,252,.62);
+    --muted-dark:rgba(0,0,0,.58);
+    --display:'League Spartan', sans-serif;
+    --body:'Poppins', sans-serif;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --maxw:1280px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);
+    background:var(--black);
+    color:var(--paper);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  ::selection{background:var(--paper);color:var(--black)}
+
+  /* film grain overlay */
+  body::after{
+    content:"";
+    position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+
+  a{color:inherit;text-decoration:none}
+  .dot{color:var(--paper)}
+  section{position:relative}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    transition:background .4s var(--ease), border-color .4s var(--ease), padding .4s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(0,0,0,.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:var(--maxw);margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 32px;transition:padding .4s var(--ease);
+  }
+  header.scrolled .nav{padding:14px 32px}
+  .logo{
+    font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;
+    display:inline-flex;align-items:baseline;
+  }
+  .logo b{font-weight:800}
+  .nav-links{display:flex;gap:34px;align-items:center}
+  .nav-links a{
+    font-size:13px;font-weight:400;letter-spacing:.02em;color:var(--muted);
+    transition:color .25s var(--ease);position:relative;
+  }
+  .nav-links a:hover{color:var(--paper)}
+  .nav-links a.cta-nav{
+    color:var(--black);background:var(--paper);padding:11px 20px;border-radius:100px;
+    font-weight:500;letter-spacing:0;transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .nav-links a.cta-nav:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(252,252,252,.18)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:0}
+  .burger span{width:26px;height:2px;background:var(--paper);transition:.3s}
+
+  @media(max-width:860px){
+    .nav-links{
+      position:fixed;inset:0 0 0 auto;width:78%;max-width:340px;height:100vh;
+      flex-direction:column;justify-content:center;gap:30px;
+      background:var(--ink);transform:translateX(100%);transition:transform .5s var(--ease);
+      border-left:1px solid var(--line);
+    }
+    .nav-links.open{transform:translateX(0)}
+    .nav-links a{font-size:20px}
+    .burger{display:flex;z-index:101}
+    .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .burger.open span:nth-child(2){opacity:0}
+    .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding:140px 0 0;position:relative;overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute;width:60vw;height:60vw;border-radius:50%;left:50%;top:42%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(252,252,252,.08) 0%, transparent 60%);
+    pointer-events:none;filter:blur(10px);
+  }
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:34px;
+  }
+  .hero-tag .pulse{width:7px;height:7px;border-radius:50%;background:var(--paper);
+    box-shadow:0 0 0 0 rgba(252,252,252,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(252,252,252,.5)}70%{box-shadow:0 0 0 12px rgba(252,252,252,0)}100%{box-shadow:0 0 0 0 rgba(252,252,252,0)}}
+
+  .hero h1{
+    font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.92;
+    font-size:clamp(3.2rem, 11vw, 10.5rem);text-transform:uppercase;
+  }
+  .hero h1 .light{font-weight:400;color:var(--muted)}
+  .hero h1 .em{font-style:normal;position:relative;display:inline-block}
+  .hero-sub{
+    max-width:520px;margin-top:34px;font-size:clamp(1rem,1.4vw,1.18rem);
+    color:var(--muted);font-weight:300;
+  }
+  .hero-actions{display:flex;gap:18px;margin-top:44px;flex-wrap:wrap;align-items:center}
+  .btn{
+    font-family:var(--body);font-size:15px;font-weight:500;cursor:pointer;border:0;
+    padding:17px 30px;border-radius:100px;display:inline-flex;align-items:center;gap:12px;
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .3s, color .3s;
+  }
+  .btn-primary{background:var(--paper);color:var(--black)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(252,252,252,.22)}
+  .btn-primary svg{transition:transform .35s var(--ease)}
+  .btn-primary:hover svg{transform:translate(4px,-4px)}
+  .btn-ghost{background:transparent;color:var(--paper);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--paper);transform:translateY(-3px)}
+
+  .hero-stats{display:flex;gap:48px;margin-top:70px;flex-wrap:wrap}
+  .stat .num{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,2.2vw,2.1rem);letter-spacing:-.02em;line-height:1}
+  .stat .lbl{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:6px}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:26px 0;overflow:hidden;white-space:nowrap;margin-top:90px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  }
+  .marquee-track{display:inline-flex;gap:0;animation:scroll 28s linear infinite;will-change:transform}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{
+    font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3vw,2.4rem);
+    text-transform:uppercase;letter-spacing:.01em;padding:0 30px;color:var(--paper);
+    display:inline-flex;align-items:center;gap:30px;
+  }
+  .marquee-track span::after{content:"✦";font-size:.5em;color:var(--muted)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTION SHELL ---------- */
+  .pad{padding:130px 0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:30px;
+  }
+  .eyebrow .idx{font-family:var(--display);font-weight:700;color:var(--paper)}
+  .eyebrow .bar{width:42px;height:1px;background:var(--line)}
+  h2.section-title{
+    font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:.96;
+    font-size:clamp(2.4rem,6vw,5rem);text-transform:uppercase;
+  }
+
+  /* ---------- ABOUT (dark) ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end}
+  .about-lead{
+    font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1.04;
+    font-size:clamp(1.9rem,3.6vw,3.2rem);
+  }
+  .about-lead em{font-style:italic;font-family:var(--body);font-weight:400;color:var(--muted)}
+  .about-body{font-size:1.05rem;color:var(--muted);font-weight:300;max-width:460px}
+  .about-body strong{color:var(--paper);font-weight:500}
+  .about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .about-tags span{
+    font-size:12.5px;letter-spacing:.02em;padding:8px 15px;border:1px solid var(--line);
+    border-radius:100px;transition:.3s var(--ease);
+  }
+  .about-tags span:hover{background:var(--paper);color:var(--black);border-color:var(--paper)}
+
+  /* ---------- MANIFESTO / MODELO (paper) ---------- */
+  .manifesto{background:var(--paper);color:var(--black)}
+  .manifesto .eyebrow{color:var(--muted-dark)}
+  .manifesto .eyebrow .idx{color:var(--black)}
+  .manifesto .eyebrow .bar{background:var(--line-dark)}
+  .manifesto h2{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:.98;
+    font-size:clamp(2.3rem,5.5vw,4.8rem);text-transform:uppercase;max-width:18ch}
+  .manifesto-lead{margin-top:28px;max-width:640px;font-size:1.14rem;color:var(--muted-dark);font-weight:300}
+  .manifesto-lead strong{color:var(--black);font-weight:500}
+  .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:66px;border-top:1px solid var(--line-dark)}
+  .rule{padding:38px 30px 12px 0;border-right:1px solid var(--line-dark)}
+  .rule:last-child{border-right:0}
+  .rule:not(:first-child){padding-left:30px}
+  .rule-n{font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--muted-dark);margin-bottom:18px}
+  .rule h3{font-family:var(--display);font-weight:700;font-size:1.3rem;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05;margin-bottom:12px}
+  .rule p{color:var(--muted-dark);font-weight:300;font-size:.97rem}
+
+  /* ---------- CASES (paper) ---------- */
+  .cases{background:var(--paper);color:var(--black)}
+  .cases .eyebrow{color:var(--muted-dark)}
+  .cases .eyebrow .idx{color:var(--black)}
+  .cases .eyebrow .bar{background:var(--line-dark)}
+  .cases-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
+  .cases-head p{max-width:420px;color:var(--muted-dark);font-weight:300}
+  .cases-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  /* trading-card style */
+  .case{position:relative;border:1px solid var(--line-dark);border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;cursor:pointer;
+    transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease)}
+  .case:hover{transform:translateY(-7px);box-shadow:0 28px 60px rgba(0,0,0,.17);border-color:rgba(0,0,0,.26)}
+  .case::after{content:"";position:absolute;top:0;left:-65%;width:55%;height:100%;z-index:4;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);opacity:0}
+  .case:hover::after{animation:sheen 1s var(--ease)}
+  @keyframes sheen{0%{left:-65%;opacity:0}18%{opacity:1}100%{left:135%;opacity:0}}
+  .case-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:#ececea}
+  .case-photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+  .case:hover .case-photo img{transform:scale(1.05)}
+  .case-photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-weight:800;font-size:2.3rem;letter-spacing:-.02em;color:rgba(0,0,0,.17);
+    background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.035) 0 13px,transparent 13px 26px)}
+  .case-rarity{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.06em;
+    background:var(--paper);color:var(--black);padding:6px 11px;border-radius:100px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .case-body{padding:26px;display:flex;flex-direction:column;gap:16px}
+  .case-top{display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .case-tag{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-dark);border:1px solid var(--line-dark);border-radius:100px;padding:5px 12px}
+  .case-ig{font-size:13px;color:var(--black);border-bottom:1px solid var(--line-dark);padding-bottom:2px;display:inline-flex;align-items:center;gap:5px;transition:.3s;white-space:nowrap}
+  .case-ig:hover{opacity:.55}
+  .case-name{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,2.6vw,2.1rem);text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+  .case-stats{display:flex;padding:16px 0;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark)}
+  .case-stat{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .case-stat + .case-stat{padding-left:18px;border-left:1px solid var(--line-dark);margin-left:18px}
+  .case-stat-num{font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,2.1vw,1.85rem);letter-spacing:-.02em;line-height:1}
+  .case-stat-lbl{font-size:12px;color:var(--muted-dark);line-height:1.3}
+  .case-more{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;background:none;border:0;padding:0;cursor:pointer;
+    font-family:var(--body);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-dark);transition:color .3s}
+  .case:hover .case-more{color:var(--black)}
+  .case-more-ico{width:23px;height:23px;border:1px solid var(--line-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-weight:600;font-size:15px;line-height:1;transition:transform .4s var(--ease),background .3s,color .3s,border-color .3s}
+  .case:hover .case-more-ico{background:var(--black);color:var(--paper);border-color:var(--black)}
+  .case.open .case-more-ico{transform:rotate(45deg)}
+  .case-desc{color:var(--muted-dark);font-weight:300;font-size:.95rem;
+    max-height:0;opacity:0;overflow:hidden;margin-top:-16px;
+    transition:max-height .5s var(--ease),opacity .4s var(--ease),margin-top .5s var(--ease)}
+  .case.open .case-desc{max-height:400px;opacity:1;margin-top:0}
+
+  /* ---------- SMART SOLUTIONS (hub) ---------- */
+  .solutions-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;border-top:1px solid var(--line)}
+  .solution{padding:40px 34px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);transition:background .4s var(--ease)}
+  .solution:nth-child(3n+1){border-left:0;padding-left:0}
+  .solution:nth-child(3n){padding-right:0}
+  .solution:hover{background:rgba(252,252,252,.025)}
+  .sol-title{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:1.45rem;line-height:1.04;letter-spacing:-.01em;margin-bottom:12px}
+  .sol-tag{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:22px}
+  .sol-desc{color:var(--muted);font-weight:300;font-size:.95rem;margin-bottom:24px}
+  .sol-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .sol-list li{position:relative;padding-left:18px;font-size:.92rem;color:var(--paper);font-weight:300}
+  .sol-list li::before{content:"";position:absolute;left:0;top:.52em;width:5px;height:5px;border-radius:50%;background:var(--paper)}
+
+  /* ---------- SERVICES ---------- */
+  .services-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:24px}
+  .services-head p{max-width:380px;color:var(--muted);font-weight:300}
+  .svc{
+    border-top:1px solid var(--line);padding:42px 0;
+    display:grid;grid-template-columns:80px 1.1fr 1.6fr auto;gap:40px;align-items:center;
+    cursor:default;transition:padding .45s var(--ease);position:relative;
+  }
+  .svc::before{
+    content:"";position:absolute;left:-32px;right:-32px;top:0;bottom:0;z-index:-1;
+    background:var(--paper);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);
+  }
+  .svc:hover{padding-left:24px;padding-right:24px}
+  .svc:hover::before{transform:scaleY(1)}
+  .svc:hover, .svc:hover *{color:var(--black) !important}
+  .svc:hover .svc-num{color:rgba(0,0,0,.35) !important}
+  .svc:hover .svc-tags span{border-color:var(--line-dark)}
+  .svc:hover .svc-arrow{opacity:1;transform:translateX(0) rotate(0)}
+  .svc-num{font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--muted)}
+  .svc-name{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.6vw,2.2rem);text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+  .svc-desc{color:var(--muted);font-weight:300;font-size:.98rem}
+  .svc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .svc-tags span{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:5px 11px}
+  .svc-arrow{opacity:0;transform:translateX(-12px) rotate(-25deg);transition:.45s var(--ease);justify-self:end}
+
+  /* ---------- DIFERENCIAIS (paper) ---------- */
+  .diff{background:var(--paper);color:var(--black)}
+  .diff .eyebrow{color:var(--muted-dark)}
+  .diff .eyebrow .idx{color:var(--black)}
+  .diff .eyebrow .bar{background:var(--line-dark)}
+  .diff h2{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:.98;
+    font-size:clamp(2.2rem,5vw,4.4rem);text-transform:uppercase;max-width:14ch}
+  .diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px;border-top:1px solid var(--line-dark)}
+  .diff-card{padding:44px 34px 44px 0;border-right:1px solid var(--line-dark);transition:.4s var(--ease)}
+  .diff-card:last-child{border-right:0}
+  .diff-card:not(:first-child){padding-left:34px}
+  .diff-ico{font-family:var(--display);font-weight:800;font-size:1.4rem;margin-bottom:22px;
+    width:54px;height:54px;border-radius:50%;border:1.5px solid var(--black);
+    display:flex;align-items:center;justify-content:center}
+  .diff-card h3{font-family:var(--display);font-weight:700;font-size:1.4rem;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:12px;line-height:1.05}
+  .diff-card p{color:var(--muted-dark);font-weight:300;font-size:.98rem}
+
+  /* ---------- CTA ---------- */
+  .cta{padding:150px 0;text-align:center;position:relative;overflow:hidden}
+  .cta-glow{position:absolute;width:80vw;height:80vw;border-radius:50%;left:50%;top:60%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(252,252,252,.07),transparent 62%);pointer-events:none}
+  .cta h2{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:.98;
+    font-size:clamp(2.4rem,7vw,6rem);text-transform:uppercase;max-width:16ch;margin:0 auto}
+  .cta p{max-width:540px;margin:30px auto 0;color:var(--muted);font-weight:300;font-size:1.1rem}
+  .cta-actions{display:flex;gap:16px;justify-content:center;margin-top:48px;flex-wrap:wrap}
+  .cta-mail{margin-top:34px;font-size:14px;color:var(--muted);letter-spacing:.02em}
+  .cta-mail a{color:var(--paper);border-bottom:1px solid var(--line);padding-bottom:2px;transition:.3s}
+  .cta-mail a:hover{border-color:var(--paper)}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);padding:70px 0 40px}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+  .foot-logo{font-family:var(--display);font-weight:800;font-size:clamp(3rem,9vw,7rem);letter-spacing:-.03em;line-height:.9}
+  .foot-col{display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--muted)}
+  .foot-col strong{color:var(--paper);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  .foot-col a{transition:color .25s}.foot-col a:hover{color:var(--paper)}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:60px;padding-top:26px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease), transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+  @media(max-width:860px){
+    .wrap{padding:0 22px}.nav{padding:18px 22px}
+    .pad{padding:90px 0}.cta{padding:110px 0}
+    .about-grid{grid-template-columns:1fr;gap:34px}
+    .svc{grid-template-columns:50px 1fr;gap:8px 18px}
+    .svc-desc-wrap{grid-column:1/-1}.svc-arrow{display:none}
+    .diff-grid{grid-template-columns:1fr}
+    .diff-card{border-right:0;border-bottom:1px solid var(--line-dark);padding:34px 0}
+    .diff-card:not(:first-child){padding-left:0}
+    .hero-stats{gap:32px}
+    .rules{grid-template-columns:1fr}
+    .rule{border-right:0;border-bottom:1px solid var(--line-dark);padding:28px 0}
+    .rule:not(:first-child){padding-left:0}
+    .cases-grid{grid-template-columns:1fr}
+    .case-body{padding:22px}
+    .solutions-grid{grid-template-columns:1fr;border-top:0}
+    .solution{border-left:0 !important;border-bottom:0;border-top:1px solid var(--line);padding:30px 0 !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header id="header">
+  <nav class="nav">
+    <a href="#top" class="logo">SMARTMEDIA<span class="dot">.</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#modelo">Modelo</a>
+      <a href="#cases">Ecossistema</a>
+      <a href="#servicos">Smart Solutions</a>
+      <a href="#contato" class="cta-nav">Falar com a gente</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-tag reveal"><span class="pulse"></span> Grupo · Ecossistema próprio · Hub de smart solutions</div>
+    <h1>
+      <span class="reveal d1">Um hub de</span><br>
+      <span class="reveal d2 light">soluções</span><br>
+      <span class="reveal d3">inteligentes<span class="dot">.</span></span>
+    </h1>
+    <p class="hero-sub reveal d4">Somos um grupo de marcas próprias e, dentro do nosso ecossistema, mantemos um hub de soluções inteligentes. Diante da notoriedade que construímos em nossas marcas, abrimos agenda para marcas parceiras que fazem sentido pra gente.</p>
+    <div class="hero-actions reveal d4">
+      <a href="#cases" class="btn btn-primary">Ver nossas marcas
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H5M13 3V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#modelo" class="btn btn-ghost">Como operamos</a>
+    </div>
+    <div class="hero-stats reveal d4">
+      <div class="stat"><div class="num">SmartMedia</div><div class="lbl">Marketing</div></div>
+      <div class="stat"><div class="num">SmartSolutions</div><div class="lbl">Hub</div></div>
+      <div class="stat"><div class="num">Marcas parceiras</div><div class="lbl">Contratos</div></div>
+    </div>
+  </div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Social Media</span><span>Tráfego Pago</span><span>Branding</span><span>Copywriting</span><span>Design</span><span>Eventos</span><span>Performance</span>
+      <span>Social Media</span><span>Tráfego Pago</span><span>Branding</span><span>Copywriting</span><span>Design</span><span>Eventos</span><span>Performance</span>
+    </div>
+  </div>
+</section>
+
+<!-- MODELO / POSICIONAMENTO -->
+<section class="manifesto pad" id="modelo">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="idx">01</span><span class="bar"></span> Nosso modelo</div>
+    <h2 class="reveal d1">Não somos uma agência de marketing genérica. Somos um hub<span class="dot" style="color:var(--black)">.</span></h2>
+    <p class="manifesto-lead reveal d2">A SmartMedia é um dos braços do nosso grupo: <strong>SmartSolutions</strong>. Construímos e validamos nossas <strong>próprias marcas</strong> e decidimos abrir esse mesmo motor para <strong>family &amp; friends e marcas parceiras</strong>.</p>
+    <div class="rules">
+      <div class="rule reveal d1">
+        <div class="rule-n">01</div>
+        <h3>Grupo &amp; ecossistema próprio</h3>
+        <p>Construímos e operamos as nossas próprias marcas. Tudo nasce e cresce dentro de casa.</p>
+      </div>
+      <div class="rule reveal d2">
+        <div class="rule-n">02</div>
+        <h3>Hub de smart solutions</h3>
+        <p>Um motor de soluções variadas: marca, e-commerce, sites, social media, branding, design, tráfego pago, gestão e produção de mídia.</p>
+      </div>
+      <div class="rule reveal d3">
+        <div class="rule-n">03</div>
+        <h3>Family &amp; friends</h3>
+        <p>Se fizer sentido pro ecossistema, abrimos o hub para escalar quem é próximo. Sempre avaliando caso a caso, e ofertando soluções personalizadas para cada tipo de negócio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="about pad" id="sobre">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="idx">02</span><span class="bar"></span> Quem somos</div>
+    <div class="about-grid">
+      <h2 class="about-lead reveal d1">Um ecossistema de marcas próprias. <em>E um hub para escalá-las.</em></h2>
+      <div class="reveal d2">
+        <p class="about-body">A <strong>SmartMedia</strong> reúne as nossas marcas e as competências que usamos pra crescer. Uma empresa que opera com <strong>Marketing 360°</strong> e uma vasta oferta de soluções personalizadas à sua demanda.</p>
+        <div class="about-tags">
+          <span>Consultoria e mentoria de marca</span>
+          <span>E-commerce</span>
+          <span>Sites &amp; Landing Pages</span>
+          <span>Social Media</span>
+          <span>Branding &amp; Design System</span>
+          <span>Tráfego Pago</span>
+          <span>Eventos</span>
+          <span>Produção &amp; Gestão de Mídia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="cases pad" id="cases">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="idx">03</span><span class="bar"></span> Nosso ecossistema</div>
+    <div class="cases-head">
+      <h2 class="section-title reveal d1" style="color:var(--black)">Cases<span class="dot" style="color:var(--black)">.</span></h2>
+      <p class="reveal d2">As marcas que construímos e escalamos por dentro. Resultados reais, do nosso próprio grupo.</p>
+    </div>
+    <div class="cases-grid">
+
+      <article class="case reveal d1">
+        <div class="case-photo">
+          <span class="case-rarity">#01</span>
+          <span class="ph">SM.</span>
+          <img src="fotos/halo.png" alt="Halo">
+        </div>
+        <div class="case-body">
+          <div class="case-top">
+            <span class="case-tag">Tecnologia</span>
+            <a class="case-ig" href="https://instagram.com/halodevice" target="_blank" rel="noopener">@halodevice ↗</a>
+          </div>
+          <h3 class="case-name">Halo</h3>
+          <div class="case-stats">
+            <div class="case-stat"><span class="case-stat-num">R$ 4,5M</span><span class="case-stat-lbl">faturados em 18 meses</span></div>
+            <div class="case-stat"><span class="case-stat-num">30K+</span><span class="case-stat-lbl">seguidores nas redes</span></div>
+          </div>
+          <p class="case-desc">Transforma a forma como você se conecta com a sua saúde: dispositivos que unem tecnologia de ponta e design minimalista. Monitoramento completo e cuidado intuitivo, que transforma dados em decisões conscientes.</p>
+        </div>
+      </article>
+
+      <article class="case reveal d2">
+        <div class="case-photo">
+          <span class="case-rarity">#02</span>
+          <span class="ph">SM.</span>
+          <img src="fotos/in-the-office.png" alt="In The Office">
+        </div>
+        <div class="case-body">
+          <div class="case-top">
+            <span class="case-tag">Mídia</span>
+            <a class="case-ig" href="https://instagram.com/noescritoriocoletivo" target="_blank" rel="noopener">@noescritoriocoletivo ↗</a>
+          </div>
+          <h3 class="case-name">No Escritório</h3>
+          <div class="case-stats">
+            <div class="case-stat"><span class="case-stat-num">3M+</span><span class="case-stat-lbl">visualizações</span></div>
+            <div class="case-stat"><span class="case-stat-num">15k+</span><span class="case-stat-lbl">seguidores nas redes</span></div>
+          </div>
+          <p class="case-desc">O primeiro canal a operar como ecossistema. Um coletivo descentralizado de mídia que transforma cotidiano em conteúdo, conteúdo em comunidade e comunidade em negócio.</p>
+        </div>
+      </article>
+
+      <article class="case reveal d1">
+        <div class="case-photo">
+          <span class="case-rarity">#03</span>
+          <span class="ph">SM.</span>
+          <img src="fotos/marini.png" alt="Marini">
+        </div>
+        <div class="case-body">
+          <div class="case-top">
+            <span class="case-tag">Footwear</span>
+            <a class="case-ig" href="https://instagram.com/vistamarini" target="_blank" rel="noopener">@vistamarini ↗</a>
+          </div>
+          <h3 class="case-name">Marini</h3>
+          <div class="case-stats">
+            <div class="case-stat"><span class="case-stat-num">R$ 15M+</span><span class="case-stat-lbl">em 36 meses</span></div>
+            <div class="case-stat"><span class="case-stat-num">100k+</span><span class="case-stat-lbl">seguidores nas redes</span></div>
+          </div>
+          <p class="case-desc">Inspirada na estética atemporal da Costa Amalfitana, a Marini começou como um sonho de criar calçados com design único, conforto absoluto e valores que andam junto com o tempo.</p>
+        </div>
+      </article>
+
+      <article class="case reveal d2">
+        <div class="case-photo">
+          <span class="case-rarity">#04</span>
+          <span class="ph">SM.</span>
+          <img src="fotos/zelar.png" alt="Zelar">
+        </div>
+        <div class="case-body">
+          <div class="case-top">
+            <span class="case-tag">Tecnologia</span>
+            <a class="case-ig" href="https://instagram.com/zelarapp" target="_blank" rel="noopener">@zelarapp ↗</a>
+          </div>
+          <h3 class="case-name">Zelar</h3>
+          <div class="case-stats">
+            <div class="case-stat"><span class="case-stat-num">R$ 1.1M</span><span class="case-stat-lbl">captado em pré-lançamento</span></div>
+            <div class="case-stat"><span class="case-stat-num">6k+</span><span class="case-stat-lbl">seguidores nas redes</span></div>
+          </div>
+          <p class="case-desc">Acredita em eficiência com empatia, tecnologia com proximidade e serviço com propósito. Conecta quem precisa com quem resolve — uma solução prática, segura e confiável para manter a casa em ordem. Para cada lar, alguém para Zelar.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SMART SOLUTIONS -->
+<section class="pad" id="servicos">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="idx">04</span><span class="bar"></span> Hub de smart solutions</div>
+    <div class="services-head">
+      <h2 class="section-title reveal d1">Smart Solutions<span class="dot">.</span></h2>
+      <p class="reveal d2">O motor do nosso hub: as soluções que usamos pra escalar as marcas do grupo, e que abrimos para family &amp; friends.</p>
+    </div>
+
+    <div class="solutions-grid">
+      <article class="solution reveal">
+        <h3 class="sol-title">Consultoria Estratégica de Marca</h3>
+        <p class="sol-tag">Sua marca vira personagem.</p>
+        <p class="sol-desc">Posicionamento, narrativa e identidade construídos do zero ou repaginados. A gente acha o que te torna inevitável e transforma isso em marca.</p>
+        <ul class="sol-list">
+          <li>Diagnóstico e posicionamento</li>
+          <li>Território e narrativa</li>
+          <li>Arquétipo e tom de voz</li>
+          <li>Plataforma de marca</li>
+        </ul>
+      </article>
+
+      <article class="solution reveal">
+        <h3 class="sol-title">Mentoria para E-commerce</h3>
+        <p class="sol-tag">Loja que vende todo dia.</p>
+        <p class="sol-desc">Acompanhamento prático pra estruturar, operar e crescer sua operação digital, do catálogo à recompra, da aquisição à margem.</p>
+        <ul class="sol-list">
+          <li>Estrutura de operação</li>
+          <li>Aquisição e tráfego</li>
+          <li>Conversão e CRO</li>
+          <li>Recompra e LTV</li>
+        </ul>
+      </article>
+
+      <article class="solution reveal">
+        <h3 class="sol-title">Sites &amp; Landing Pages</h3>
+        <p class="sol-tag">Do institucional ao produto digital.</p>
+        <p class="sol-desc">A gente projeta e constrói sites e plataformas rápidas, bonitas e feitas pra performar, não só para existir.</p>
+        <ul class="sol-list">
+          <li>UX, UI e arquitetura</li>
+          <li>Design e prototipagem</li>
+          <li>Desenvolvimento e Copywriting</li>
+          <li>Performance e SEO</li>
+        </ul>
+      </article>
+
+      <article class="solution reveal">
+        <h3 class="sol-title">Tráfego Pago</h3>
+        <p class="sol-tag">Investimento que vira venda.</p>
+        <p class="sol-desc">Campanhas de aquisição em Meta Ads (Facebook e Instagram) orientadas por dados. Estruturamos, otimizamos e escalamos o que dá resultado, com foco em performance e retorno.</p>
+        <ul class="sol-list">
+          <li>Estratégia e segmentação</li>
+          <li>Criativos de performance</li>
+          <li>Gestão e otimização diária</li>
+          <li>Análise, ROI e escala</li>
+        </ul>
+      </article>
+
+      <article class="solution reveal">
+        <h3 class="sol-title">Social Media</h3>
+        <p class="sol-tag">Audiência vira comunidade.</p>
+        <p class="sol-desc">Conteúdo e gestão de redes e mídia, com a mesma régua editorial do que validamos em nossas empresas. Transformamos seguidores em gente que acompanha, compartilha e compra.</p>
+        <ul class="sol-list">
+          <li>Estratégia de conteúdo</li>
+          <li>Direção criativa</li>
+          <li>Captação e produção de mídia</li>
+          <li>Gestão e calendário</li>
+        </ul>
+      </article>
+
+      <article class="solution reveal">
+        <h3 class="sol-title">Branding &amp; Design</h3>
+        <p class="sol-tag">Consistência que escala.</p>
+        <p class="sol-desc">Um sistema visual completo; identidade visual, componentes e regras para sua marca crescer rápido sem perder a identidade em nenhum ponto de contato.</p>
+        <ul class="sol-list">
+          <li>Identidade visual e brandbook</li>
+          <li>Tokens e fundamentos</li>
+          <li>Biblioteca de componentes</li>
+          <li>Documentação e handoff</li>
+        </ul>
+      </article>
+
+      <article class="solution reveal">
+        <h3 class="sol-title">Eventos</h3>
+        <p class="sol-tag">Marca que vira experiência.</p>
+        <p class="sol-desc">Consultoria e produção de eventos que conectam a marca ao público. Do conceito à execução, transformamos ideias em experiências reais com foco em resultado.</p>
+        <ul class="sol-list">
+          <li>Conceito e planejamento</li>
+          <li>Produção e operação</li>
+          <li>Ativações e parcerias</li>
+          <li>Pós-evento e análise</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTATO -->
+<section class="cta" id="contato">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="justify-content:center"><span class="idx">05</span><span class="bar"></span> Family &amp; friends</div>
+    <h2 class="reveal d1">Não trabalhamos com clientes. Só com quem é do nosso círculo<span class="dot">.</span></h2>
+    <p class="reveal d2">Não atendemos ao público. Mas, se você é family &amp; friends e tem algo que conversa de verdade com o nosso ecossistema, abrimos o hub pra construir, acelerar e escalar sua marca.</p>
+    <div class="cta-actions reveal d3">
+      <a href="mailto:contato@smartmedia.solutions?subject=Family%20%26%20friends%20%E2%80%94%20SmartMedia&body=Ol%C3%A1%2C%20SmartMedia!%0A%0ASou%20family%20%26%20friends%20e%20queria%20conversar%20sobre%20um%20projeto.%0A%0ANome%3A%0AInstagram%2Fsite%3A%0ANossa%20conex%C3%A3o%3A%0ASobre%20o%20projeto%3A" class="btn btn-primary">Falar com a gente
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H5M13 3V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="https://wa.me/00000000000?text=Ol%C3%A1%20SmartMedia!%20Sou%20family%20%26%20friends%20e%20queria%20conversar." class="btn btn-ghost" id="waBtn">Chamar no WhatsApp</a>
+    </div>
+    <p class="cta-mail reveal d3">ou escreva para <a href="mailto:contato@smartmedia.solutions">contato@smartmedia.solutions</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-logo">SMARTMEDIA<span class="dot">.</span></div>
+      <div class="foot-col">
+        <strong>Navegação</strong>
+        <a href="#modelo">Modelo</a>
+        <a href="#cases">Ecossistema</a>
+        <a href="#servicos">Smart Solutions</a>
+        <a href="#contato">Falar com a gente</a>
+      </div>
+      <div class="foot-col">
+        <strong>Contato</strong>
+        <a href="mailto:contato@smartmedia.solutions">contato@smartmedia.solutions</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> SmartMedia — Soluções Digitais &amp; Marketing 360°</span>
+      <span>CNPJ: 63.623.027/0001-50</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // sticky nav
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 30);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  // mobile menu
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open'); navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open'); navLinks.classList.remove('open');
+  }));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // cases: descrição revela só ao clicar
+  document.querySelectorAll('.case').forEach(card => {
+    const body = card.querySelector('.case-body');
+    const desc = card.querySelector('.case-desc');
+    if (!body || !desc) return;
+    const more = document.createElement('button');
+    more.className = 'case-more';
+    more.type = 'button';
+    more.innerHTML = '<span class="case-more-txt">Ver detalhes</span><span class="case-more-ico">+</span>';
+    body.insertBefore(more, desc);
+    const txt = more.querySelector('.case-more-txt');
+    card.addEventListener('click', () => {
+      const open = card.classList.toggle('open');
+      txt.textContent = open ? 'Fechar' : 'Ver detalhes';
+    });
+    // clicar no @instagram abre o perfil sem abrir/fechar o card
+    const ig = card.querySelector('.case-ig');
+    if (ig) ig.addEventListener('click', e => e.stopPropagation());
+  });
+</script>
+</body>
+</html>
